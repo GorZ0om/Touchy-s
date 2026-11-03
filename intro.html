@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Touchy's</title>
+<!-- Intro Touchy's : CSS 3D + SVG, ES5, hors ligne. Redirige vers SUITE a la fin (toucher = passer). -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0b26;background:radial-gradient(circle at 70% 20%,#3b2a7a,#0d0b26 70%);cursor:pointer;-webkit-user-select:none;user-select:none}
+#etoiles{position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:60px 60px,90px 90px;background-position:0 0,30px 45px;opacity:.5;animation:defile 4s linear both}
+@keyframes defile{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:.5}}
+#scene{position:absolute;top:50%;left:50%;width:900px;height:300px;margin:-150px 0 0 -450px;perspective:900px;animation:sortie .5s ease-in 3.4s forwards}
+@keyframes sortie{to{opacity:0;transform:scale(1.15)}}
+#tout{position:absolute;left:0;top:0;width:900px;height:300px;transform-style:preserve-3d}
+#masc{position:absolute;left:20px;top:20px;width:260px;height:260px;transform-style:preserve-3d;animation:arrivee 1.2s cubic-bezier(.2,.8,.3,1.15) both}
+@keyframes arrivee{0%{transform:translate3d(300px,-80px,-1600px) rotateY(-540deg) rotateZ(-30deg);opacity:0}25%{opacity:1}100%{transform:translate3d(0,0,0) rotateY(0) rotateZ(0)}}
+#flotte{width:260px;height:260px;animation:flotte 1.6s ease-in-out 1.2s infinite alternate}
+@keyframes flotte{from{transform:translateY(0) rotate(0)}to{transform:translateY(-10px) rotate(-3deg)}}
+.onde{position:absolute;left:216px;top:126px;width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid #ffe29f;border-radius:50%;opacity:0;animation:onde .9s ease-out both}
+.o1{animation-delay:1.05s}.o2{animation-delay:1.25s}.o3{animation-delay:2.3s}
+@keyframes onde{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(4)}}
+#logo{position:absolute;left:290px;top:60px;height:150px;display:flex;transform-style:preserve-3d}
+.l{height:150px;transform-origin:50% 100%;animation:lettre .6s cubic-bezier(.3,1.6,.5,1) both}
+.l svg{margin-left:-8px;overflow:visible}
+@keyframes lettre{0%{opacity:0;transform:translateZ(400px) rotateX(-100deg)}40%{opacity:1}100%{opacity:1;transform:translateZ(0) rotateX(0)}}
+#eclat{position:absolute;left:290px;top:60px;width:560px;height:150px;opacity:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:300% 100%;animation:eclat .8s ease-in-out 2.4s both;pointer-events:none}
+@keyframes eclat{0%{opacity:1;background-position:100% 0}100%{opacity:1;background-position:0 0}}
+</style></head>
+<body>
+<div id="etoiles"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="ca" cx=".35" cy=".3"><stop offset="0" stop-color="#a1ffce"/><stop offset="1" stop-color="#11998e"/></radialGradient>
+<filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+<div id="scene"><div id="tout">
+ <div id="masc"><div id="flotte">
+  <svg width="260" height="260" viewBox="0 -10 210 210">
+   <rect x="65" y="140" width="80" height="60" rx="28" fill="#fff"/>
+   <path d="M140 160 L178 132" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+   <circle cx="184" cy="126" r="10" fill="#ff5c8a"/>
+   <circle cx="105" cy="95" r="62" fill="#fff"/><circle cx="105" cy="95" r="48" fill="url(#ca)"/>
+   <circle cx="88" cy="90" r="7" fill="#0d0b26"/><circle cx="120" cy="90" r="7" fill="#0d0b26"/>
+   <path d="M88 110 Q104 124 120 110" fill="none" stroke="#0d0b26" stroke-width="5" stroke-linecap="round"/>
+   <ellipse cx="82" cy="72" rx="12" ry="7" fill="#fff" opacity=".6"/>
+   <line x1="105" y1="33" x2="105" y2="14" stroke="#fff" stroke-width="5"/><circle cx="105" cy="12" r="8" fill="#ffb627"/>
+  </svg></div>
+  <div class="onde o1"></div><div class="onde o2"></div><div class="onde o3"></div>
+ </div>
+ <div id="logo">
+<div class="l" style="width:61px;animation-delay:1.15s"><svg width="77" height="150" viewBox="0 0 77 150"><path filter="url(#gl)" fill="#7af0ff" d="M28.3 58.7V43.3H64.9Q65.7 44.5 66.3 46.5Q66.9 48.5 66.9 50.8Q66.9 54.8 65.1 56.8Q63.3 58.7 60.2 58.7ZM48.5 43.3V58.7H11.9Q11.1 57.5 10.5 55.5Q9.9 53.5 9.9 51.2Q9.9 47.0 11.7 45.2Q13.6 43.3 16.6 43.3ZM28.5 55.7H47.8V109.8Q46.6 110.2 44.0 110.5Q41.5 110.8 38.9 110.8Q33.1 110.8 30.8 108.8Q28.5 106.8 28.5 101.7Z"/></svg></div>
+<div class="l" style="width:64px;animation-delay:1.26s"><svg width="80" height="150" viewBox="0 0 80 150"><path filter="url(#gl)" fill="#7af0ff" d="M69.0 83.2Q69.0 92.0 65.4 98.4Q61.9 104.8 55.4 108.2Q49.0 111.7 40.2 111.7Q31.5 111.7 25.0 108.3Q18.5 104.9 14.9 98.5Q11.4 92.1 11.4 83.2Q11.4 74.5 15.0 68.2Q18.6 61.8 25.1 58.3Q31.6 54.8 40.2 54.8Q48.9 54.8 55.3 58.4Q61.7 61.9 65.4 68.3Q69.0 74.6 69.0 83.2ZM40.2 69.5Q35.7 69.5 33.1 73.0Q30.5 76.6 30.5 83.2Q30.5 90.0 33.0 93.6Q35.6 97.1 40.2 97.1Q44.8 97.1 47.3 93.5Q49.9 89.9 49.9 83.2Q49.9 76.7 47.3 73.1Q44.7 69.5 40.2 69.5Z"/></svg></div>
+<div class="l" style="width:64px;animation-delay:1.37s"><svg width="80" height="150" viewBox="0 0 80 150"><path filter="url(#gl)" fill="#7af0ff" d="M13.7 88.7V81.5H32.4V88.7Q32.4 93.1 34.6 95.1Q36.9 97.1 41.0 97.1Q43.5 97.1 45.1 96.6Q46.8 96.2 47.6 95.8V81.5H66.3V98.5Q66.3 101.3 65.1 103.3Q63.9 105.3 61.6 106.8Q57.8 109.2 52.4 110.4Q47.1 111.7 40.8 111.7Q32.9 111.7 26.8 109.3Q20.6 107.0 17.1 101.9Q13.7 96.9 13.7 88.7ZM66.3 86.2H47.6V56.7Q48.8 56.4 51.0 56.1Q53.3 55.7 55.9 55.7Q61.4 55.7 63.8 57.5Q66.3 59.4 66.3 64.5ZM32.4 86.2H13.7V56.7Q14.9 56.4 17.1 56.1Q19.4 55.7 22.0 55.7Q27.5 55.7 30.0 57.5Q32.4 59.4 32.4 64.5Z"/></svg></div>
+<div class="l" style="width:53px;animation-delay:1.48s"><svg width="69" height="150" viewBox="0 0 69 150"><path filter="url(#gl)" fill="#7af0ff" d="M43.8 69.6Q38.3 69.6 34.3 73.1Q30.3 76.6 30.3 83.4Q30.3 90.3 34.1 93.6Q38.0 96.9 43.7 96.9Q47.0 96.9 49.6 96.0Q52.2 95.2 53.9 94.3Q56.0 95.9 57.1 97.6Q58.1 99.4 58.1 101.9Q58.1 106.3 53.8 109.0Q49.4 111.6 41.4 111.6Q32.3 111.6 25.5 108.4Q18.7 105.2 15.0 98.9Q11.4 92.6 11.4 83.4Q11.4 73.8 15.4 67.4Q19.5 61.1 26.2 58.0Q32.9 54.8 40.8 54.8Q48.7 54.8 53.0 57.7Q57.3 60.6 57.3 65.1Q57.3 67.2 56.4 69.0Q55.4 70.8 54.0 72.1Q52.2 71.2 49.5 70.4Q46.9 69.6 43.8 69.6Z"/></svg></div>
+<div class="l" style="width:64px;animation-delay:1.59s"><svg width="80" height="150" viewBox="0 0 80 150"><path filter="url(#gl)" fill="#7af0ff" d="M66.5 87.4H47.8V77.6Q47.8 73.1 45.5 71.3Q43.3 69.5 40.0 69.5Q36.7 69.5 34.1 70.7Q31.6 71.9 29.7 73.3V58.3Q32.3 56.9 35.8 55.9Q39.3 54.8 43.5 54.8Q54.3 54.8 60.4 60.3Q66.5 65.7 66.5 76.5ZM13.9 80.9H32.6V109.8Q31.4 110.2 29.1 110.5Q26.9 110.8 24.2 110.8Q18.8 110.8 16.4 109.0Q13.9 107.1 13.9 102.0ZM47.8 80.9H66.5V109.8Q65.3 110.2 63.0 110.5Q60.8 110.8 58.1 110.8Q52.7 110.8 50.2 109.0Q47.8 107.1 47.8 102.0ZM32.6 90.7H13.9V38.2Q15.1 37.9 17.4 37.6Q19.6 37.2 22.3 37.2Q27.8 37.2 30.2 39.1Q32.6 40.9 32.6 46.0Z"/></svg></div>
+<div class="l" style="width:60px;animation-delay:1.70s"><svg width="76" height="150" viewBox="0 0 76 150"><path filter="url(#gl)" fill="#7af0ff" d="M22.0 96.3Q20.4 92.6 18.5 87.7Q16.6 82.8 14.6 75.9Q12.6 69.0 10.2 59.2Q11.7 57.7 14.3 56.5Q16.9 55.4 19.9 55.4Q23.8 55.4 26.3 57.0Q28.9 58.6 30.1 63.0Q32.3 70.7 34.5 78.2Q36.7 85.8 38.8 93.2H39.2Q41.0 88.2 42.7 82.1Q44.4 76.1 45.8 69.7Q47.3 63.4 48.3 57.5Q50.2 56.5 52.2 55.9Q54.2 55.4 56.4 55.4Q60.2 55.4 63.1 57.0Q65.9 58.7 65.9 62.8Q65.9 66.3 65.0 70.9Q64.2 75.5 62.6 80.7Q61.1 85.9 59.1 91.1Q57.1 96.3 54.9 101.1Q52.7 105.9 50.5 109.7Q44.4 120.4 39.1 125.6Q33.8 130.7 28.4 130.7Q24.0 130.7 21.0 128.0Q18.1 125.2 17.5 120.8Q19.8 118.9 22.2 116.6Q24.6 114.2 26.8 111.7Q29.0 109.1 30.7 106.5Q28.9 106.0 26.7 104.0Q24.6 101.9 22.0 96.3Z"/></svg></div>
+<div class="l" style="width:24px;animation-delay:1.81s"><svg width="40" height="150" viewBox="0 0 40 150"><path filter="url(#gl)" fill="#7af0ff" d="M26.4 67.9Q25.3 68.6 23.5 69.0Q21.7 69.5 19.5 69.5Q16.5 69.5 14.4 68.2Q12.4 66.9 12.1 64.2L10.7 43.2Q12.2 42.0 14.7 41.0Q17.1 40.1 20.1 40.1Q24.2 40.1 26.6 41.8Q29.0 43.4 29.0 47.1Q29.0 49.1 28.6 53.0Q28.2 56.8 27.6 60.9Q27.1 65.0 26.4 67.9Z"/></svg></div>
+<div class="l" style="width:54px;animation-delay:1.92s"><svg width="70" height="150" viewBox="0 0 70 150"><path filter="url(#gl)" fill="#7af0ff" d="M58.8 94.0Q58.8 102.4 52.4 107.1Q46.1 111.8 34.0 111.8Q24.7 111.8 18.7 109.1Q12.7 106.4 12.7 100.7Q12.7 98.1 13.8 96.2Q14.9 94.3 16.4 93.2Q19.6 95.0 23.7 96.4Q27.9 97.7 33.3 97.7Q40.3 97.7 40.3 94.1Q40.3 92.6 39.0 91.7Q37.7 90.8 34.6 90.3L31.3 89.6Q21.8 87.7 17.1 83.7Q12.4 79.6 12.4 72.2Q12.4 64.0 19.1 59.4Q25.8 54.7 36.6 54.7Q41.9 54.7 46.4 55.8Q50.9 56.8 53.5 59.1Q56.1 61.3 56.1 64.9Q56.1 67.3 55.2 69.1Q54.3 71.0 52.8 72.2Q51.6 71.5 49.0 70.7Q46.5 69.9 43.5 69.4Q40.5 68.8 38.2 68.8Q34.6 68.8 32.6 69.6Q30.6 70.5 30.6 72.2Q30.6 73.4 31.7 74.2Q32.8 75.0 35.9 75.6L39.3 76.4Q49.9 78.8 54.3 83.1Q58.8 87.3 58.8 94.0Z"/></svg></div>
+ </div>
+ <div id="eclat"></div>
+</div></div>
+<script>
+var SUITE = "index.html", fini = false;
+function suite(){ if (fini) return; fini = true; window.location.href = SUITE; }
+var k = Math.min(window.innerWidth / 950, window.innerHeight / 380);
+document.getElementById("scene").style.zoom = k;
+setTimeout(suite, 3900);
+document.addEventListener("mousedown", suite, false);
+document.addEventListener("touchstart", suite, false);
+</script>
+</body></html>

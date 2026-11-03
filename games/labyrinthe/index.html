@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Labyrinthe - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+.aire{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+#toile{-ms-touch-action:none;touch-action:none;border-radius:16px;background:rgba(27,22,80,.7);box-shadow:0 0 24px rgba(122,240,255,.4)}
+#niv{font-size:30px;font-weight:800;color:#7af0ff;margin-right:14px}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Labyrinthe</h1><div class="droite"><span id="niv"></span><button class="rond" id="zero" title="Recommencer à zéro" style="margin-right:12px"><svg viewBox="0 0 24 24" width="44" height="44" fill="#7af0ff" style="display:block;margin:auto"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire" id="aire"><canvas id="toile"></canvas></div>
+<script src="../../js/touchy.js"></script>
+<script src="labyrinthe.js"></script>
+</body>
+</html>

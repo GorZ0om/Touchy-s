@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Puzzle - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+#cadre{position:absolute;border:4px dashed rgba(122,240,255,.6);border-radius:10px;background:rgba(27,22,80,.6)}
+#modele{position:absolute;opacity:.18;border-radius:6px}
+.piece{position:absolute;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5);border-radius:4px}
+.piece.posee{box-shadow:none;border-radius:0}
+.piece.prise{box-shadow:0 0 20px #7af0ff;z-index:10}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Puzzle</h1><div class="droite"><div class="niveaux" id="niveaux"><button data-n="2" class="choisi">4</button><button data-n="3">9</button><button data-n="4">16</button></div><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire" id="aire"><div id="cadre"></div><canvas id="modele"></canvas></div>
+<script src="../../js/touchy.js"></script>
+<script src="puzzle.js"></script>
+</body>
+</html>

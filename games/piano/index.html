@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Piano - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+.aire{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;padding:0 20px 20px}
+#chansons{margin:4px 0 14px;text-align:center}
+#chansons button{border:4px solid rgba(122,240,255,.4);background:#1b1650;color:#fff;font-family:inherit;font-weight:800;font-size:22px;border-radius:22px;padding:10px 16px;margin:0 6px;cursor:pointer;outline:none}
+#chansons button.choisi{border-color:#7af0ff;box-shadow:0 0 14px #7af0ff}
+#clavier{-ms-flex:1;flex:1;width:100%;display:-ms-flexbox;display:flex}
+.touche{-ms-flex:1;flex:1;margin:0 5px;border-radius:0 0 26px 26px;position:relative;cursor:pointer;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-pack:end;justify-content:flex-end;-ms-flex-align:center;align-items:center;
+  padding-bottom:22px;font-size:30px;font-weight:800;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.4);box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 0 16px rgba(122,240,255,.25)}
+.touche.joue{-webkit-transform:translateY(8px);transform:translateY(8px);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 30px #fff;-ms-filter:"";filter:brightness(1.25)}
+.touche .guide{display:none;font-size:56px;position:absolute;top:30px;left:0;right:0;text-align:center;-webkit-animation:saute .5s infinite alternate;animation:saute .5s infinite alternate}
+.touche.suivante .guide{display:block}
+@-webkit-keyframes saute{to{-webkit-transform:translateY(16px)}}@keyframes saute{to{transform:translateY(16px)}}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Piano</h1><div class="droite"><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire"><div id="chansons"></div><div id="clavier"></div></div>
+<script src="../../js/touchy.js"></script>
+<script src="piano.js"></script>
+</body>
+</html>

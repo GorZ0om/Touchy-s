@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Suite logique - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+.aire{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+canvas{-ms-touch-action:none;touch-action:none}
+.msg{font-size:38px;font-weight:800;height:52px;margin:0 0 20px;color:#ffe29f}#suite{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-pack:center;justify-content:center;max-width:980px;margin-bottom:40px}#suite div{width:100px;height:100px;margin:6px;border-radius:20px;background:#1b1650;font-size:64px;line-height:100px;text-align:center;box-shadow:0 0 14px rgba(122,240,255,.35)}#suite div.trou{border:5px dashed #ffe29f;box-sizing:border-box;line-height:90px;color:#ffe29f}#choix{display:-ms-flexbox;display:flex}#choix div{width:140px;height:140px;margin:0 14px;border-radius:50%;background:#5b3cc4;border:5px solid #7af0ff;font-size:80px;line-height:140px;text-align:center;cursor:pointer;box-shadow:0 0 20px rgba(122,240,255,.5)}#choix div.non{opacity:.25}#pts{font-size:30px;margin-top:22px;letter-spacing:6px}
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison" aria-label="Accueil">&#8962;</button><h1 class="logo">Suite logique</h1><div class="droite"><span class="hud-niv" id="niv"></span><button class="rond" id="zero" title="Recommencer au niveau 1" style="margin-right:12px"><svg viewBox="0 0 24 24" width="44" height="44" fill="#7af0ff"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button><button class="rond" id="rejouer" aria-label="Rejouer">&#8635;</button></div></div>
+<div class="aire" id="aire"><p class="msg" id="msg">Qu&#39;est-ce qui vient ensuite ?</p><div id="suite"></div><div id="choix"></div><div id="pts"></div></div>
+<script src="../../js/touchy.js"></script>
+<script src="suite.js"></script>
+</body>
+</html>

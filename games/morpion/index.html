@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Morpion - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+.ecran{position:relative;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center}
+.msg{font-size:44px;font-weight:700;margin:0 0 18px;height:56px}
+.grille{width:504px;height:504px;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;background:#7af0ff;border-radius:30px;box-shadow:0 0 30px rgba(122,240,255,.6);padding:12px}
+.case{width:156px;height:156px;margin:6px;border-radius:22px;background:#1b1650;font-size:120px;font-weight:700;line-height:156px;text-align:center;cursor:pointer}
+.case.x{color:#ff9a9e}.case.o{color:#ffe29f}
+.case.gagne{background:#11998e;color:#fff;-webkit-animation:saute .5s infinite alternate;animation:saute .5s infinite alternate}
+@-webkit-keyframes saute{to{-webkit-transform:scale(1.08)}}@keyframes saute{to{transform:scale(1.08)}}
+.cache{display:none !important}
+</style>
+</head>
+<body>
+<div class="top"><button class="rond" id="maison" aria-label="Accueil">&#8962;</button><h1 class="logo">Morpion</h1><button class="rond" id="rejouer" aria-label="Rejouer">&#8635;</button></div>
+
+<div class="ecran" id="choix">
+  <p class="msg">Avec qui tu joues ?</p>
+  <button class="gros c1" data-mode="2">&#128101; À deux</button>
+  <button class="gros c5" data-mode="1">&#128126; Contre Touchy</button>
+</div>
+
+<div class="ecran cache" id="jeu">
+  <p class="msg" id="msg"></p>
+  <div class="grille" id="grille"></div>
+</div>
+
+<script src="../../js/touchy.js"></script>
+<script src="morpion.js"></script>
+</body>
+</html>

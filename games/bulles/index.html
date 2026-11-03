@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Bulles - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+.aire{overflow:hidden}
+.bulle{position:absolute;border-radius:50%;cursor:pointer;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;
+  border:3px solid rgba(255,255,255,.7);box-shadow:inset -10px -10px 25px rgba(255,255,255,.35),0 0 18px rgba(122,240,255,.35)}
+.bulle:after{content:"";position:absolute;left:18%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.75)}
+.pop{position:absolute;pointer-events:none;font-size:46px;font-weight:800;color:#fff;text-shadow:0 0 10px #7af0ff;-webkit-animation:pop .6s forwards;animation:pop .6s forwards}
+@-webkit-keyframes pop{to{-webkit-transform:scale(2);opacity:0}}@keyframes pop{to{transform:scale(2);opacity:0}}
+#score{font-size:44px;font-weight:800;color:#ffe29f;text-shadow:0 0 12px #ff8c00;margin-right:16px;min-width:120px;text-align:right}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Bulles</h1><div class="droite"><span id="score">0</span><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire" id="aire"></div>
+<script src="../../js/touchy.js"></script>
+<script src="bulles.js"></script>
+</body>
+</html>

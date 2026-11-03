@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touchy's : architecture et maquettes DA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Baloo+2:wght@600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#f4f4f6;color:#222}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px}h2{margin:32px 0 8px}
+.card{background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+pre{background:#1e1e2a;color:#e6e6f0;padding:14px;border-radius:8px;overflow:auto;font-size:13px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.screen{width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:3% 4% 1%}
+.logo{font-size:clamp(22px,4.5vw,48px)}
+.grid{flex:1;display:flex;flex-wrap:wrap;gap:3%;padding:2% 4% 4%;align-content:center}
+.tile{width:22%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(11px,1.8vw,20px)}
+.tile .ic{font-size:clamp(28px,6vw,64px);line-height:1.1}
+.note{font-size:14px;color:#555;margin:8px 0 0}
+/* A Bonbons */
+.a{background:#fff6e6;font-family:Fredoka,sans-serif}
+.a .logo{color:#ff5c8a;font-weight:700;text-shadow:3px 3px 0 #ffd23f}
+.a .tile{border-radius:28px;color:#fff;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.a .t1{background:#ff5c8a}.a .t2{background:#3ec1d3}.a .t3{background:#8bd450}.a .t4{background:#ffb627}
+.a .btn{background:#6c5ce7;color:#fff;border-radius:50%;width:9%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,3vw,32px)}
+/* B Espace */
+.b{background:radial-gradient(circle at 70% 20%,#3b2a7a,#0d0b26 70%);font-family:"Baloo 2",sans-serif;color:#fff}
+.b:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:60px 60px,90px 90px;background-position:0 0,30px 45px;opacity:.35}
+.b .logo{font-weight:800;color:#7af0ff;text-shadow:0 0 14px #7af0ff}
+.b .tile{border-radius:50%;font-weight:800;position:relative;box-shadow:0 0 22px rgba(122,240,255,.45)}
+.b .t1{background:radial-gradient(circle at 30% 30%,#ff9a9e,#c2185b)}.b .t2{background:radial-gradient(circle at 30% 30%,#a1ffce,#11998e)}
+.b .t3{background:radial-gradient(circle at 30% 30%,#ffe29f,#ff8c00)}.b .t4{background:radial-gradient(circle at 30% 30%,#c3b1ff,#5b3cc4)}
+.b .btn{border:3px solid #7af0ff;border-radius:16px;padding:1% 2%;font-size:clamp(12px,2vw,22px);position:relative}
+/* C Cahier jungle */
+.c{background:#fdfbf3;background-image:linear-gradient(#e3eef9 1px,transparent 1px);background-size:100% 28px;font-family:"Patrick Hand",cursive;color:#2d3a2e}
+.c .logo{color:#2e7d32;transform:rotate(-2deg)}
+.c .tile{background:#fff;border:3px solid #2d3a2e;border-radius:18px 6px 18px 6px;font-size:clamp(13px,2.2vw,24px);box-shadow:5px 5px 0 #a5d6a7}
+.c .t2{transform:rotate(1.5deg)}.c .t3{transform:rotate(-1.5deg)}
+.c .btn{border:3px solid #2d3a2e;border-radius:12px;padding:1% 2%;background:#ffeb3b;font-size:clamp(12px,2vw,22px)}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:280px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Touchy's</h1>
+<p>Proposition d'architecture et 3 directions artistiques pour l'écran d'accueil.</p>
+
+<h2>Architecture</h2>
+<div class="card">
+<p><b>Stack :</b> HTML + CSS + JavaScript pur, sans installation ni serveur. On copie un dossier sur le TPV et on ouvre <code>index.html</code> en plein écran (Chrome ou Edge en mode kiosque via un fichier <code>.bat</code>). Fonctionne hors ligne.</p>
+<ul>
+<li>Code compatible vieux navigateurs (ES5, flexbox, pas de dépendances).</li>
+<li>Chaque jeu = un dossier autonome dans <code>games/</code>. Le jeu du frère s'y ajoute tel quel.</li>
+<li>Un seul fichier <code>js/catalogue.js</code> liste les jeux (nom, miniature, couleur).</li>
+<li>Gros boutons (min. 120 px), pas de double-tap, pas de menu clic droit, bouton Maison toujours visible.</li>
+</ul>
+<pre>touchys/
+├─ index.html          ← bibliothèque (accueil)
+├─ lancer-touchys.bat  ← ouvre en plein écran kiosque
+├─ css/touchy.css      ← thème (la DA choisie)
+├─ js/catalogue.js     ← liste des jeux
+├─ js/touchy.js        ← commun : navigation, sons, anti-zoom
+└─ games/
+   ├─ morpion/
+   └─ jeu-du-frere/</pre>
+</div>
+
+<h2>A · Bonbons</h2>
+<div class="screen a"><div class="top"><div class="logo">Touchy's</div><div class="btn">?</div></div>
+<div class="grid"><div class="tile t1"><span class="ic">⭕</span>Morpion</div><div class="tile t2"><span class="ic">🚀</span>Jeu de Lucas</div><div class="tile t3"><span class="ic">🎨</span>Bientôt</div><div class="tile t4"><span class="ic">🧩</span>Bientôt</div></div></div>
+<p class="note">Couleurs vives, formes très rondes, effet "bouton qui s'enfonce". Gai et lisible, le plus classique pour 5-8 ans.</p>
+
+<h2>B · Espace</h2>
+<div class="screen b"><div class="top"><div class="logo">Touchy's</div><div class="btn">✦ Aide</div></div>
+<div class="grid"><div class="tile t1"><span class="ic">⭕</span>Morpion</div><div class="tile t2"><span class="ic">🚀</span>Jeu de Lucas</div><div class="tile t3"><span class="ic">🎨</span>Bientôt</div><div class="tile t4"><span class="ic">🧩</span>Bientôt</div></div></div>
+<p class="note">Chaque jeu est une planète. Ambiance aventure, plus "grands" (7-8 ans). Fond sombre, reposant pour les yeux.</p>
+
+<h2>C · Cahier dessiné</h2>
+<div class="screen c"><div class="top"><div class="logo">Touchy's</div><div class="btn">Aide</div></div>
+<div class="grid"><div class="tile t1"><span class="ic">⭕</span>Morpion</div><div class="tile t2"><span class="ic">🚀</span>Jeu de Lucas</div><div class="tile t3"><span class="ic">🎨</span>Bientôt</div><div class="tile t4"><span class="ic">🧩</span>Bientôt</div></div></div>
+<p class="note">Style cahier d'école, contours au feutre, cartes légèrement penchées. Chaleureux et original.</p>
+
+<p class="note">"Jeu de Lucas" est un nom provisoire pour le jeu de ton frère. Les polices seront intégrées au dossier pour marcher hors ligne.</p>
+</div></body></html>

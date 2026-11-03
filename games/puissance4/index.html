@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Puissance 4 - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+.aire{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+.msg{font-size:40px;font-weight:800;margin:0 0 12px;height:50px;text-align:center}
+#grille{position:relative;background:#3b2a7a;background:linear-gradient(#4a35a0,#2a1d6e);border-radius:24px;padding:10px;box-shadow:0 0 24px rgba(122,240,255,.45);display:-ms-flexbox;display:flex}
+.col{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;cursor:pointer;border-radius:16px}
+.col:active{background:rgba(255,255,255,.08)}
+.trou{margin:5px;border-radius:50%;background:#0d0b26;box-shadow:inset 0 4px 8px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.pion{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;-webkit-animation:tombe .35s ease-in;animation:tombe .35s ease-in}
+.pion.r{background:radial-gradient(circle at 35% 35%,#ff9a9e,#c2185b)}.pion.j{background:radial-gradient(circle at 35% 35%,#fff3b0,#ff8c00)}
+.pion.gagne{box-shadow:0 0 0 5px #7af0ff inset,0 0 18px #7af0ff}
+@-webkit-keyframes tombe{from{-webkit-transform:translateY(-400px)}}@keyframes tombe{from{transform:translateY(-400px)}}
+#choix .gros{display:block;margin:16px auto}
+.cache{display:none !important}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Puissance 4</h1><div class="droite"><span id="niv" class="hud-niv"></span><button class="rond" id="zero" title="Recommencer au niveau 1" style="margin-right:12px"><svg viewBox="0 0 24 24" width="44" height="44" fill="#7af0ff"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire"><div id="choix"><p class="msg">Avec qui tu joues ?</p><button class="gros c1" data-mode="2">&#128101; À deux</button><button class="gros c4" data-mode="1">&#128126; Contre Touchy</button></div><div id="jeu" class="cache" style="text-align:center"><p class="msg" id="msg"></p><div id="grille"></div></div></div>
+<script src="../../js/touchy.js"></script>
+<script src="puissance4.js"></script>
+</body>
+</html>

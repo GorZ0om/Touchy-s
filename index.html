@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Touchy's</title>
+<link rel="stylesheet" href="css/touchy.css">
+</head>
+<body class="accueil">
+<div class="top"><h1 class="logo" id="logo"><img src="img/logo.svg" alt="Touchy's" style="height:120px;display:block"></h1><div id="categories"></div></div>
+<div class="biblio" id="biblio"></div>
+<div id="pages"><button class="rond" id="avant">&#9664;</button><span id="numPage"></span><button class="rond" id="apres">&#9654;</button></div>
+<button class="power" id="power" aria-label="Éteindre"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+<div class="modale cache" id="modale"><p id="question">Éteindre la Touchy's Machine ?</p>
+  <div id="choixPower"><button class="gros vert" id="non">Non, je joue !</button><button class="gros rouge" id="oui">Oui, éteindre</button></div></div>
+<script src="js/touchy.js"></script>
+<script src="js/catalogue.js"></script>
+<script>
+(function () {
+  // Bibliothèque par catégories, 12 jeux par page (6 x 2)
+  var CATS = [
+    { id: "reflexion", nom: "Réflexion", icone: "💡", c: "c4" },
+    { id: "adresse", nom: "Adresse", icone: "🎯", c: "c1" },
+    { id: "apprendre", nom: "Apprendre", icone: "📚", c: "c2" },
+    { id: "creer", nom: "Créer", icone: "🎨", c: "c3" }
+  ];
+  var PAR_PAGE = 12, zone = document.getElementById("biblio"), cat = CATS[0].id, page = 0;
+  try { cat = localStorage.getItem("touchys_categorie") || cat; } catch (e) {}
+  function jeuxDe(c) { var r = []; for (var i = 0; i < CATALOGUE.length; i++) if ((CATALOGUE[i].cat || "creer") === c) r.push(CATALOGUE[i]); return r; }
+  function onglets() {
+    var z = document.getElementById("categories"); z.innerHTML = "";
+    for (var i = 0; i < CATS.length; i++) (function (k) {
+      if (!jeuxDe(k.id).length) return;
+      var b = document.createElement("button"); b.className = "cat " + k.c + (k.id === cat ? " choisi" : "");
+      b.innerHTML = '<span>' + k.icone + '</span>' + k.nom;
+      b.addEventListener("click", function () { cat = k.id; page = 0; try { localStorage.setItem("touchys_categorie", cat); } catch (e) {} Touchy.bip(700); onglets(); afficher(); });
+      z.appendChild(b);
+    })(CATS[i]);
+  }
+  function afficher() {
+    var liste = jeuxDe(cat), pages = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
+    if (page >= pages) page = 0;
+    zone.innerHTML = "";
+    for (var i = page * PAR_PAGE; i < Math.min(liste.length, (page + 1) * PAR_PAGE); i++) {
+      var j = liste[i], t = document.createElement(j.lien ? "a" : "div");
+      t.className = "tuile " + j.couleur + (j.lien ? "" : " off");
+      if (j.lien) t.href = j.lien;
+      t.innerHTML = '<span class="ic">' + j.icone + '</span>' + j.nom;
+      t.addEventListener("click", function () { Touchy.bip(880); });
+      zone.appendChild(t);
+    }
+    document.getElementById("pages").style.visibility = pages > 1 ? "visible" : "hidden";
+    document.getElementById("numPage").innerHTML = (page + 1) + " / " + pages;
+  }
+  document.getElementById("avant").addEventListener("click", function () { var n = Math.ceil(jeuxDe(cat).length / PAR_PAGE); page = (page + n - 1) % n; Touchy.bip(700); afficher(); });
+  document.getElementById("apres").addEventListener("click", function () { var n = Math.ceil(jeuxDe(cat).length / PAR_PAGE); page = (page + 1) % n; Touchy.bip(700); afficher(); });
+  var existe = false; for (var k = 0; k < CATS.length; k++) if (CATS[k].id === cat && jeuxDe(cat).length) existe = true;
+  if (!existe) cat = CATS[0].id;
+  onglets(); afficher();
+
+  // Easter egg : toucher 5 fois le logo -> l'astronaute s'envole sous une pluie d'étoiles
+  var logo = document.getElementById("logo"), touches = 0, dernierToucher = 0, enCours = false;
+  logo.addEventListener("click", function () {
+    var t = new Date().getTime();
+    touches = (t - dernierToucher < 1500) ? touches + 1 : 1; dernierToucher = t;
+    logo.className = "logo"; void logo.offsetWidth; logo.className = "logo hop";
+    Touchy.bip(400 + touches * 120);
+    if (touches >= 5 && !enCours) { touches = 0; surprise(); }
+  });
+  function surprise() {
+    enCours = true;
+    var o = document.createElement("div"); o.id = "oeuf";
+    o.innerHTML = '<div class="astro"><img src="img/logo.svg" alt=""></div><div class="secret">Tu as trouv\u00e9 le secret de Touchy ! \uD83D\uDE80</div>';
+    var signes = ["\u2B50", "\uD83C\uDF1F", "\u2728", "\uD83D\uDE80", "\uD83C\uDF19"];
+    for (var i = 0; i < 40; i++) {
+      var e = document.createElement("span"); e.className = "etoile";
+      e.innerHTML = signes[i % signes.length];
+      e.style.left = Math.floor(Math.random() * 100) + "%";
+      e.style.fontSize = (26 + Math.floor(Math.random() * 34)) + "px";
+      var duree = (2.5 + Math.random() * 2.5).toFixed(2) + "s", delai = (Math.random() * 2).toFixed(2) + "s";
+      e.style.animationDuration = e.style.webkitAnimationDuration = duree;
+      e.style.animationDelay = e.style.webkitAnimationDelay = delai;
+      o.appendChild(e);
+    }
+    document.body.appendChild(o);
+    var air = [523, 659, 784, 1047, 784, 1047, 1319];
+    for (var n = 0; n < air.length; n++) (function (f, d) { setTimeout(function () { Touchy.bip(f); }, d); })(air[n], n * 160);
+    setTimeout(function () { document.body.removeChild(o); enCours = false; }, 5200);
+  }
+
+  // Bouton power : demande confirmation, puis dépose un fichier signal que lancer-touchys.bat surveille pour éteindre le PC.
+  var modale = document.getElementById("modale");
+  document.getElementById("power").addEventListener("click", function () { Touchy.bip(440); modale.className = "modale"; });
+  document.getElementById("non").addEventListener("click", function () { Touchy.bip(880); modale.className = "modale cache"; });
+  document.getElementById("oui").addEventListener("click", function () {
+    Touchy.bip(330);
+    document.getElementById("question").innerHTML = "Au revoir ! &#128075;";
+    document.getElementById("choixPower").className = "cache";
+    try {
+      var blob = new Blob(["eteindre"], { type: "application/octet-stream" });
+      if (navigator.msSaveBlob) navigator.msSaveBlob(blob, "touchys-eteindre.flag");
+      else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "touchys-eteindre.flag"; document.body.appendChild(a); a.click(); }
+    } catch (e) {}
+    setTimeout(function () { try { window.close(); } catch (e) {} }, 1500);
+  });
+})();
+</script>
+</body>
+</html>

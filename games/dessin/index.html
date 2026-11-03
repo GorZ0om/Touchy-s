@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Dessin - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+body{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}
+.top{padding:12px 24px 4px}.logo{font-size:52px}
+.rond{width:96px;height:96px;font-size:44px}
+#zone{position:relative;-ms-flex:1;flex:1;margin:4px 24px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 24px rgba(122,240,255,.5)}
+#toile{display:block;-ms-touch-action:none;touch-action:none}
+.pastille{width:68px;height:68px;margin:5px}
+.taille{background:#1b1650;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+.taille i{display:block;background:#fff;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Dessin</h1>
+  <div class="droite"><button class="rond" id="gomme" title="Gomme">&#9003;</button><button class="rond" id="vider" title="Tout effacer">&#128465;</button></div></div>
+<div id="zone"><canvas id="toile"></canvas></div>
+<div class="outils" id="outils"></div>
+<script src="../../js/touchy.js"></script>
+<script src="dessin.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Lettres - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+.aire{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center}
+#toile{-ms-touch-action:none;touch-action:none;border-radius:20px;background:rgba(27,22,80,.6);box-shadow:0 0 24px rgba(122,240,255,.35)}
+#bas{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;margin-top:10px}
+#etoiles{font-size:40px;letter-spacing:6px;margin:0 24px}
+#indice{font-size:26px;font-weight:800;color:#7af0ff;min-width:260px;text-align:center}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Lettres</h1><div class="droite"><span id="niv" class="hud-niv"></span><button class="rond" id="zero" title="Recommencer au niveau 1" style="margin-right:12px"><svg viewBox="0 0 24 24" width="44" height="44" fill="#7af0ff"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire" id="aire"><canvas id="toile"></canvas><div id="bas"><button class="gros c1" id="effacer" style="margin:0;padding:12px 26px;font-size:28px">&#9003; Effacer</button><span id="etoiles"></span><span id="indice">Suis la lettre avec ton doigt</span></div></div>
+<script src="../../js/touchy.js"></script>
+<script src="lettres.js"></script>
+</body>
+</html>

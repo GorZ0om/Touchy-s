@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Batterie - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+.aire{position:relative}
+.pad{position:absolute;border-radius:50%;cursor:pointer;-ms-touch-action:none;touch-action:none;text-align:center;font-size:56px;font-weight:800;color:#fff;
+  border:6px solid rgba(255,255,255,.5);box-shadow:0 0 24px rgba(122,240,255,.45),inset 0 -10px 0 rgba(0,0,0,.25);-webkit-transition:-webkit-transform .08s;transition:transform .08s}
+.pad span{display:block;font-size:22px;margin-top:-6px;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.pad.frappe{-webkit-transform:scale(.9);transform:scale(.9);border-color:#fff;box-shadow:0 0 50px #fff}
+.pad.montre{border-color:#fff;box-shadow:0 0 60px #ffe29f,0 0 20px #fff;-webkit-transform:scale(1.08);transform:scale(1.08)}
+#message{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:40px;font-weight:800;color:#ffe29f;text-shadow:0 0 12px #ff8c00;pointer-events:none}
+#etoiles{position:absolute;left:0;right:0;top:50px;text-align:center;font-size:36px;letter-spacing:6px;pointer-events:none}
+.rond{-ms-flex-negative:0;flex-shrink:0}.mode{width:auto!important;white-space:nowrap;padding:0 16px;border-radius:45px!important;font-size:34px!important;font-weight:800}
+.mode.choisi{background:#11998e!important;border-color:#a1ffce!important}
+.rythme-seul{display:none}.en-rythme .logo{display:none}.en-rythme .rythme-seul{display:block}
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Batterie</h1><div class="droite">
+<button class="rond mode choisi" id="libre">&#129345; Libre</button><button class="rond mode" id="rythme">&#127919; Rythme</button>
+<span id="niv" class="hud-niv rythme-seul" style="margin-left:14px"></span><button class="rond rythme-seul" id="zero" title="Recommencer au niveau 1"><svg viewBox="0 0 24 24" width="40" height="40" fill="#7af0ff"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button><button class="rond rythme-seul" id="rejouer">&#8635;</button></div></div>
+<div class="aire" id="aire"><div id="message"></div><div id="etoiles"></div></div>
+<script src="../../js/touchy.js"></script>
+<script src="batterie.js"></script>
+</body>
+</html>

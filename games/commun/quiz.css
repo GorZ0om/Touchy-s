@@ -1,0 +1,18 @@
+/* Moteur de quiz commun (compter, heure, ombres, animaux, syllabes, planetes). */
+.aire.quiz{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;text-align:center}
+#visuel{position:relative;min-height:60px;margin-bottom:6px;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+#question{font-size:48px;font-weight:800;color:#fff;margin:4px 20px 18px;min-height:56px}
+#reponses{display:-ms-flexbox;display:flex;-ms-flex-pack:center;justify-content:center;-ms-flex-wrap:wrap;flex-wrap:wrap;max-width:1000px}
+#reponses button{min-width:170px;height:140px;margin:8px 12px;padding:0 18px;border-radius:30px;border:5px solid #7af0ff;background:#1b1650;color:#fff;font-size:60px;font-weight:800;font-family:inherit;cursor:pointer;outline:none;box-shadow:0 0 18px rgba(122,240,255,.45)}
+#reponses.petit button{min-width:130px;height:120px;font-size:44px;margin:6px 8px}
+#reponses.mots button{font-size:44px}
+#reponses button svg{display:block;margin:auto}
+#reponses button.bon{background:#11998e;border-color:#a1ffce}
+#reponses button.faux{background:#c2185b;opacity:.5}
+#reponses button.pris{visibility:hidden}
+#etoiles{font-size:40px;margin-top:14px;letter-spacing:6px}
+.ecouter{width:120px;height:120px;border-radius:50%;border:5px solid #ffe29f;background:#ff8c00;font-size:60px;cursor:pointer;outline:none;box-shadow:0 0 22px rgba(255,140,0,.6);margin:0 14px}
+.ecouter:active,#reponses button:active{-webkit-transform:scale(.93);transform:scale(.93)}
+.apres{font-size:46px;font-weight:800;color:#ffe29f;text-shadow:0 0 12px #ff8c00}
+.ligne-ordre{font-size:46px;font-weight:800;color:#a1ffce;min-height:56px;letter-spacing:2px}
+#reponses.horl button{height:180px;min-width:180px;padding:0 10px;background:#2a2470}

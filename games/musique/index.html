@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Musique - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+.aire{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+#grille{border-collapse:separate;border-spacing:6px}
+#grille td{width:96px;height:62px;border-radius:16px;background:#1b1650;border:3px solid rgba(122,240,255,.25);cursor:pointer;padding:0}
+#grille td.ic{width:70px;background:none;border:0;font-size:40px;text-align:center;cursor:default}
+#grille td.on{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.6)}
+#grille td.lu{background-color:#3b3390}
+#grille td.on.lu{-webkit-transform:scale(1.1);transform:scale(1.1)}
+.barre{position:relative;display:-ms-flexbox;display:flex;-ms-flex-pack:center;justify-content:center;padding:4px 0 14px}
+.barre button{width:100px;height:96px;margin:0 8px;border-radius:26px;font-size:50px;padding:0}
+#jouer{width:150px}
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Musique</h1><div class="droite"></div></div>
+<div class="aire"><table id="grille"></table></div>
+<div class="barre">
+<button class="gros c2" id="jouer">&#9654;</button>
+<button class="gros c3" id="vitesse">&#128034;</button>
+<button class="gros c4" id="instr">&#127929;</button>
+<button class="gros c4" id="hasard">&#127922;</button>
+<button class="gros c1" id="vider">&#128465;</button>
+</div>
+<script src="../../js/touchy.js"></script>
+<script src="musique.js"></script>
+</body>
+</html>

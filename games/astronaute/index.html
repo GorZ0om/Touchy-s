@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Astronaute - Touchy's</title>
+<link rel="stylesheet" href="../../css/touchy.css">
+<style>
+
+.aire{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}
+#scene{-ms-flex:1;flex:1;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;min-height:0}
+#modele{text-align:center;margin-right:50px;font-size:24px;font-weight:800;color:#ffe29f}
+#modele .cadre{border:4px dashed #ffe29f;border-radius:24px;padding:8px;background:rgba(27,22,80,.6)}
+#moi{position:relative}
+#etoiles{font-size:40px;letter-spacing:6px;text-align:center;margin-top:6px}
+#onglets{display:-ms-flexbox;display:flex;-ms-flex-pack:center;justify-content:center;margin:4px 0}
+#onglets button{width:96px;height:72px;margin:0 6px;border-radius:20px 20px 0 0;border:4px solid rgba(122,240,255,.4);border-bottom:0;background:#1b1650;font-size:38px;cursor:pointer;outline:none}
+#onglets button.choisi{border-color:#7af0ff;background:#2a2175}
+#options{display:-ms-flexbox;display:flex;-ms-flex-pack:center;justify-content:center;-ms-flex-align:center;align-items:center;background:#2a2175;border-top:4px solid #7af0ff;padding:10px;min-height:96px}
+#options .pastille{width:82px;height:82px;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;font-size:40px;background:#1b1650}
+.cache{visibility:hidden}
+
+</style>
+</head>
+<body class="jeu-page">
+<div class="top"><button class="rond" id="maison">&#8962;</button><h1 class="logo">Astronaute</h1><div class="droite"><span id="niv" class="hud-niv"></span><button class="rond" id="zero" title="Recommencer au niveau 1" style="margin-right:12px"><svg viewBox="0 0 24 24" width="44" height="44" fill="#7af0ff"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button><button class="rond" id="rejouer">&#8635;</button></div></div>
+<div class="aire"><div id="scene"><div id="modele"><div>Modèle</div><div class="cadre" id="cadreModele"></div></div><div><div id="moi"></div><div id="etoiles"></div></div></div><div id="onglets"></div><div id="options"></div></div>
+<script src="../../js/touchy.js"></script>
+<script src="astronaute.js"></script>
+</body>
+</html>
