@@ -46,7 +46,7 @@
       var j = liste[i], t = document.createElement(j.lien ? "a" : "div");
       t.className = "tuile " + j.couleur + (j.lien ? "" : " off");
       if (j.lien) t.href = j.lien;
-      t.innerHTML = '<span class="ic">' + j.icone + '</span>' + j.nom;
+      t.innerHTML = '<span class="ic">' + j.icone + '</span><span class="nom' + (j.nom.length > 12 ? ' long' : '') + '">' + j.nom + '</span>';
       t.addEventListener("click", function () { Touchy.bip(880); });
       zone.appendChild(t);
     }

@@ -16,6 +16,7 @@ body:before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
   display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;
   box-shadow:0 0 28px rgba(122,240,255,.45)}
 .tuile .ic{font-size:56px;line-height:1.1}
+.tuile .nom{max-width:120px;text-align:center;line-height:1.05}.tuile .nom.long{font-size:17px}
 .tuile.off{opacity:.4}
 .gros{position:relative;border:4px solid #7af0ff;border-radius:28px;padding:22px 40px;margin:12px;font-size:34px;font-family:inherit;font-weight:800;color:#fff;
   box-shadow:0 0 18px rgba(122,240,255,.45);cursor:pointer;outline:none}
